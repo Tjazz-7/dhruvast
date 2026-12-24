@@ -1,0 +1,251 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 14px;
+  /* A running timer makes the sidebar tall; short windows scroll it. */
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--accent);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* A small dot in its own hue for each section. */
+.sidebar-link::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.sidebar-link:nth-child(1) {
+  --dot: var(--pop-amber);
+}
+
+.sidebar-link:nth-child(2) {
+  --dot: var(--pop-pink);
+}
+
+.sidebar-link:nth-child(3) {
+  --dot: var(--pop-teal);
+}
+
+.sidebar-link:nth-child(4) {
+  --dot: var(--pop-violet);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+/* The Feed tab: a ring of all four accent hues, a soft halo, and a star. */
+@property --ring-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.sidebar-link-special {
+  position: relative;
+  margin-top: 6px;
+  border-left-color: transparent;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sidebar-link-special::before {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--pop-amber);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.sidebar-link-special::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ring-angle),
+    var(--pop-teal),
+    var(--pop-violet),
+    var(--pop-pink),
+    var(--pop-amber),
+    var(--pop-teal)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-link-special::after {
+    animation: ring-spin 5s linear infinite;
+  }
+
+  .sidebar-link-special::before {
+    animation: star-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
+}
+
+@keyframes star-pulse {
+  50% {
+    transform: scale(1.3) rotate(45deg);
+  }
+}
+
+.sidebar-link:hover {
+  background: var(--bg-soft);
+  color: var(--accent-text);
+}
+
+.sidebar-link.active {
+  border-left-color: var(--accent);
+  background: var(--selected-bg);
+  color: var(--selected-text);
+}
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: auto;
+}
+
+.app-main {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  /* On a phone the sidebar is a compact top bar: the brand, timer, and theme
+     on the first row, and the sections in one row below that scrolls sideways,
+     so the page itself starts near the top of the screen. */
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 8px 12px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sidebar-brand {
+    padding: 0 2px;
+    font-size: 15px;
+  }
+
+  .sidebar-nav {
+    order: 3;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sidebar-link {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-left: none;
+  }
+
+  .sidebar-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  /* No room in the phone's top bar: the link sits at the foot of Home instead. */
+  .sidebar-notices {
+    display: none;
+  }
+
+}
+
+/* On the narrowest phones (320px) the four section dots go, so Feed, the
+   last tab, still fits instead of being cut off at the edge. */
+@media (max-width: 360px) {
+  .sidebar {
+    padding: 8px;
+  }
+
+  .sidebar-link:not(.sidebar-link-special)::before {
+    display: none;
+  }
+}
+
+/* Small and quiet under the profile, on every page, for anyone looking for
+   where things came from. */
+.sidebar-notices {
+  align-self: center;
+  margin-top: -10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.sidebar-notices:hover,
+.sidebar-notices:focus-visible,
+.sidebar-notices.active {
+  color: var(--accent-text);
+  text-decoration: underline;
+}

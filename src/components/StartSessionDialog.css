@@ -1,0 +1,92 @@
+.start-dialog h2 {
+  margin-bottom: 16px;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.start-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.start-dialog-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.start-dialog-category {
+  flex: 1 1 120px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.start-dialog-category:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--selected-bg);
+  color: var(--selected-text);
+}
+
+.start-dialog-category:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.start-dialog-category input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.start-dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.start-dialog-field > span {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.start-dialog-field input,
+.start-dialog-field select {
+  width: 100%;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.start-dialog-empty {
+  font-size: 15px;
+}
+
+.start-dialog-error {
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.start-dialog-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.start-dialog-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+}

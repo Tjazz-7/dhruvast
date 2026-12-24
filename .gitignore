@@ -1,0 +1,29 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+*.log
+logs
+.vscode/*
+!.vscode/extensions.json
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+
+# Netlify's link between this folder and the site (made by the deploy tool)
+.netlify/
+
+# Secrets
+.env
+.env.*

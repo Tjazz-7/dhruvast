@@ -1,0 +1,84 @@
+.celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.celebration h2 {
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.celebration-time {
+  color: var(--accent-text);
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.celebration-streak {
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.celebration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.celebration-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.celebration-burst svg {
+  position: absolute;
+  top: -22px;
+  width: 16px;
+  height: 16px;
+  fill: var(--accent);
+  opacity: 0;
+}
+
+.celebration-burst svg:nth-child(4n + 1) {
+  fill: var(--pop-amber);
+}
+
+.celebration-burst svg:nth-child(4n + 2) {
+  fill: var(--pop-teal);
+}
+
+.celebration-burst svg:nth-child(4n + 3) {
+  fill: var(--pop-pink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celebration-burst svg {
+    animation: celebration-fall 1.5s ease-in 1 backwards;
+  }
+}
+
+@keyframes celebration-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), var(--fall)) rotate(240deg);
+  }
+}

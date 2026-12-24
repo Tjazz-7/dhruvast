@@ -1,0 +1,213 @@
+.session-timer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.session-timer.idle {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.session-timer.idle:hover {
+  border-color: var(--accent);
+}
+
+.session-timer.idle span:last-child {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.session-timer.running {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+.session-timer-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.session-timer-subject {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.session-timer-step {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.study-clock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+/* Pip reads beside the clock, only where the sidebar has room for it. */
+.study-clock-pip {
+  position: absolute;
+  right: -6px;
+  bottom: 2px;
+}
+
+.study-clock-minutes {
+  font-family: var(--display);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.study-clock-face {
+  width: 84px;
+  height: 84px;
+}
+
+.study-clock-rim {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.study-clock-tick {
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.study-clock-second {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.study-clock-pin {
+  fill: var(--accent);
+}
+
+/* The digital count, for screens where a clock would be too small to read. */
+.study-clock-digital {
+  display: none;
+  font-family: var(--display);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.session-timer-bar {
+  height: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.session-timer-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--pop-violet));
+  transition: width 1s linear;
+}
+
+.session-timer-stop {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.session-timer-stop:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.session-timer-link {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Once the sidebar becomes a bar across the top, a running session is one
+   compact row: subject, a small clock with the minutes beside it, and Stop. */
+@media (max-width: 720px) {
+  .session-timer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  /* Idle, just the "Start studying" link, so the top bar stays one row. */
+  .session-timer.idle {
+    width: auto;
+  }
+
+  .session-timer.idle .session-timer-label,
+  .session-timer.running .session-timer-label,
+  .session-timer.running .session-timer-step,
+  .session-timer.running .session-timer-bar,
+  .study-clock-pip {
+    display: none;
+  }
+
+  .study-clock {
+    flex-direction: row;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .study-clock-minutes {
+    font-size: 15px;
+  }
+
+  .study-clock-face {
+    width: 32px;
+    height: 32px;
+  }
+
+  .session-timer-stop {
+    margin-top: 0;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+/* On a phone, or in a short window, even a small clock is hard to read and
+   costs room: show the time as a digital count instead. */
+@media (max-width: 480px), (max-height: 560px) {
+  .study-clock-minutes,
+  .study-clock-face,
+  .study-clock-pip {
+    display: none;
+  }
+
+  .study-clock-digital {
+    display: inline;
+  }
+}

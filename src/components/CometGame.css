@@ -1,0 +1,103 @@
+.comet-game {
+  max-width: 520px;
+}
+
+.comet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+}
+
+.comet-top h2 {
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.comet-hud {
+  display: flex;
+  gap: 16px;
+  color: var(--accent-text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.comet-field {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  touch-action: none;
+  cursor: none;
+}
+
+.comet-field {
+  background: var(--sky-bg);
+}
+
+.comet-star {
+  fill: var(--sky-own);
+}
+
+.comet-comet {
+  fill: var(--sky-roadmap);
+}
+
+.comet-tail {
+  fill: var(--sky-roadmap);
+  opacity: 0.4;
+}
+
+.comet-rock {
+  fill: #9aa3b2;
+}
+
+.comet-ship {
+  fill: var(--accent);
+}
+
+.comet-dome {
+  fill: var(--surface-solid);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.comet-eye {
+  fill: var(--text);
+}
+
+.comet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.comet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Always there, during a run too, so leaving never depends on the keyboard. */
+.comet-close {
+  order: 3;
+  min-width: 32px;
+  min-height: 32px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.comet-close:hover {
+  color: var(--accent-text);
+}

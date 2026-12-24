@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="dhruvast-sky" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1633" />
+      <stop offset="1" stop-color="#1b2f5e" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="11" fill="url(#dhruvast-sky)" />
+  <circle cx="24" cy="24" r="15.5" stroke="#f4c75b" stroke-opacity="0.45" stroke-width="1.6" />
+  <path d="M24 12 Q25 23 36 24 Q25 25 24 36 Q23 25 12 24 Q23 23 24 12 Z" transform="rotate(45 24 24)" fill="#f4c75b" fill-opacity="0.5" />
+  <path d="M24 4 Q26.1 21.9 44 24 Q26.1 26.1 24 44 Q21.9 26.1 4 24 Q21.9 21.9 24 4 Z" fill="#ffd978" />
+</svg>

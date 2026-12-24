@@ -1,0 +1,296 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 920px;
+  padding: 56px 48px;
+}
+
+.home-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-eyebrow {
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.home-header h1 {
+  font-family: var(--display);
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+
+.home-quote {
+  margin: 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--accent);
+}
+
+.home-quote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+}
+
+.home-quote figcaption {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.home-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 620px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.home-start h2 {
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.home-start p {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.home-start-button {
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-start-button:hover {
+  background: var(--accent-deep);
+}
+
+.home-today {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 720px;
+  padding: 28px 30px;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+/* The planet sits in the corner, and the heading text keeps clear of it. */
+.home-today-planet {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+}
+
+.home-today h2,
+.home-today-why {
+  padding-right: 110px;
+}
+
+.home-today h2 {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: 0.5px;
+  overflow-wrap: anywhere;
+}
+
+.home-today-why {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.home-today-resource {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.home-today-resource strong {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.home-today-mode {
+  padding: 1px 10px;
+  border: 1px solid var(--tag-border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-today-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 4px;
+}
+
+.home-today .home-start-button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.home-today-secondary {
+  color: var(--accent-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.home-today-hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.home-today-error {
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 720px;
+}
+
+.home-week {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.home-week strong {
+  font-size: 16px;
+}
+
+.home-week span:last-child {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.home-next-label {
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .home {
+    padding: 32px 20px;
+  }
+
+  .home-header h1 {
+    font-size: 32px;
+  }
+
+  .home-today {
+    padding: 22px 20px;
+  }
+
+  .home-today h2 {
+    padding-right: 72px;
+    font-size: 24px;
+  }
+
+  .home-today-why {
+    padding-right: 0;
+  }
+
+  .home-today-planet {
+    top: 12px;
+    right: 10px;
+    transform: scale(0.7);
+    transform-origin: top right;
+  }
+
+  .home-today-why {
+    font-size: 18px;
+  }
+}
+
+.home-today h2 {
+  color: var(--pop-text);
+}
+
+.home-today .home-next-label {
+  color: var(--pop-text);
+}
+
+.home-today-mode {
+  border-color: var(--mode);
+  color: var(--mode);
+}
+
+.home-eyebrow {
+  color: var(--pop-pink-text);
+}
+
+.home-week strong {
+  color: var(--pop-violet-text);
+}
+
+.home-footer {
+  font-size: 14px;
+}
+
+/* Small text, but a full-size target for a thumb. */
+.home-footer a {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--text-muted);
+}
+
+.home-footer a:hover,
+.home-footer a:focus-visible {
+  color: var(--accent-text);
+}
+
+/* Only on phones: everywhere else the link is under the profile in the sidebar. */
+@media (min-width: 721px) {
+  .home-footer {
+    display: none;
+  }
+}

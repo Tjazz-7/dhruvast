@@ -1,0 +1,78 @@
+.roadmap-edge {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.roadmap-edge-loop {
+  stroke-dasharray: 6 5;
+}
+
+.roadmap-edge-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: all;
+  /* Above the arrows and steps around it, so an open choice is never hidden. */
+  z-index: 1;
+}
+
+.roadmap-edge-branch {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Always visible: the way to add to the roadmap. */
+.roadmap-edge-insert {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-text);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.roadmap-edge-insert:hover,
+.roadmap-edge-insert:focus-visible,
+.roadmap-edge-insert[aria-expanded='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.roadmap-edge-choice {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.roadmap-edge-choice button {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roadmap-edge-choice button:hover,
+.roadmap-edge-choice button:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}

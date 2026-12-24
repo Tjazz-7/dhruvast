@@ -1,0 +1,125 @@
+.study-sky {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.study-sky-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.study-sky-title strong {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.study-sky-title span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.study-sky svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--sky-bg);
+}
+
+.study-sky-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.study-sky-star.roadmap {
+  fill: var(--sky-roadmap);
+}
+
+.study-sky-star.own {
+  fill: var(--sky-own);
+}
+
+.study-sky-line {
+  fill: none;
+  stroke: var(--sky-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.study-sky-streak {
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.study-sky-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.study-sky-latest {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+
+.study-sky-key::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  transform: rotate(45deg);
+}
+
+.study-sky-key.roadmap::before {
+  background: var(--pop-teal);
+}
+
+.study-sky-key.own::before {
+  background: var(--pop-violet);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .study-sky-star {
+    animation: sky-twinkle 3.6s ease-in-out infinite;
+  }
+
+  .study-sky-streak {
+    animation: sky-streak 9s ease-in 2s infinite;
+  }
+}
+
+@keyframes sky-twinkle {
+  50% {
+    opacity: 0.6;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes sky-streak {
+  0% {
+    opacity: 0;
+    transform: translate(40px, 2px);
+  }
+
+  3% {
+    opacity: 0.9;
+  }
+
+  9%,
+  100% {
+    opacity: 0;
+    transform: translate(620px, 170px);
+  }
+}

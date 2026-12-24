@@ -1,0 +1,21 @@
+.logo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+}
+
+.logo-star {
+  fill: var(--accent);
+}
+
+.logo-minor {
+  fill: var(--accent);
+  opacity: 0.5;
+}
+
+.logo-ring {
+  stroke: var(--accent);
+  opacity: 0.45;
+}

@@ -1,0 +1,239 @@
+.profile-corner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px 14px 6px 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-corner:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.profile-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6dc, var(--accent) 70%);
+  color: var(--on-accent);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-corner-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-dialog h2 {
+  margin: 0;
+}
+
+.profile-university {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+}
+
+.profile-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.profile-form label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-hint {
+  margin: -4px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* A select is as wide as its longest option by default; this keeps a long
+   university name from pushing the dialog off a phone's screen. */
+.profile-form :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.profile-form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-saved {
+  color: var(--accent-text);
+  font-size: 14px;
+}
+
+.profile-stats {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-stats h3 {
+  margin: 0 0 12px;
+  color: var(--accent-text);
+  font-family: var(--display);
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.profile-empty,
+.profile-since {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.profile-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.profile-readouts div {
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 90%);
+}
+
+.profile-readouts dt {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.profile-readouts dd {
+  margin: 2px 0 0;
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.profile-weeks-caption {
+  margin: 14px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.profile-weeks {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 110px;
+  margin: 22px 0 0;
+  padding: 0 0 18px;
+  list-style: none;
+}
+
+.profile-weeks li {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.profile-week-bar {
+  position: relative;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #fff6dc, var(--accent));
+}
+
+.profile-week-time {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.profile-week-label {
+  position: absolute;
+  bottom: -18px;
+  width: 100%;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.profile-close {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+@media (max-width: 720px) {
+  .profile-corner {
+    width: auto;
+    padding: 4px;
+    border: none;
+  }
+
+  .profile-corner-name {
+    display: none;
+  }
+
+  /* Three readouts across a phone: smaller labels so none wrap mid-phrase. */
+  .profile-dialog {
+    padding: 22px 20px;
+  }
+
+  .profile-readouts div {
+    padding: 6px 8px;
+  }
+
+  .profile-readouts dt {
+    font-size: 10px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .profile-readouts dd {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+}
+
+.profile-error {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: 14px;
+}

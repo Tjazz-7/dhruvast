@@ -1,0 +1,160 @@
+.roadmap-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.12s ease;
+}
+
+.roadmap-node:hover {
+  transform: translateY(-1px);
+}
+
+/* Arrows attach to these, but steps are linked from the side panel and the
+   + buttons, not by dragging, so the dots stay hidden. */
+.roadmap-node-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.roadmap-node-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.roadmap-node-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.roadmap-node-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.roadmap-node-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Nothing leads here: dashed, so it reads as set aside rather than part of the path. */
+.roadmap-node.disconnected {
+  border-style: dashed;
+}
+
+.roadmap-node.disconnected .roadmap-node-diamond polygon {
+  stroke-dasharray: 6 4;
+}
+
+.roadmap-node-focus {
+  margin-bottom: 2px;
+  color: var(--accent-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.roadmap-node.focus.roadmap-node-step {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* Step: rectangle. */
+.roadmap-node-step {
+  width: 200px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Start and goal: pill-shaped terminators. */
+.roadmap-node-start,
+.roadmap-node-end {
+  width: 200px;
+  padding: 12px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* The goal is filled in solid: the destination the whole roadmap points at. */
+.roadmap-node-end {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--glow-strong);
+}
+
+/* Decision: diamond drawn in SVG so it keeps a real border. */
+.roadmap-node-decision {
+  width: 200px;
+  height: 120px;
+  padding: 0 36px;
+}
+
+.roadmap-node-diamond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.roadmap-node-diamond polygon {
+  fill: var(--surface);
+  stroke: var(--border);
+  stroke-width: 2;
+}
+
+.roadmap-node-decision .roadmap-node-title {
+  font-size: 13px;
+}
+
+.roadmap-node.selected.roadmap-node-step,
+.roadmap-node.selected.roadmap-node-start {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--focus-ring), var(--glow);
+}
+
+.roadmap-node.selected.roadmap-node-end {
+  box-shadow: 0 0 0 4px var(--focus-ring), var(--glow-strong);
+}
+
+.roadmap-node.selected .roadmap-node-diamond polygon {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* A strip in the topic's own hue, inside the node's trim. */
+.roadmap-node-step::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--pop);
+}
+
+.roadmap-node-decision .roadmap-node-diamond polygon {
+  fill: color-mix(in srgb, var(--pop-amber) 14%, var(--surface));
+}
+
+.roadmap-node-focus {
+  color: var(--pop-pink-text);
+}

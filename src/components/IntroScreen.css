@@ -1,0 +1,365 @@
+/* The opening scene is night at sea, like the app around it. The
+   timeline, in seconds: the scene fades in (0–0.8), the North Star brightens
+   (0.6–2.2) while the boat sails toward it (0.8–4.4), the scene dims (4.2),
+   then the logo, name, tagline, and Start rise into place (4.4–5.3). */
+.intro {
+  --gold: #f4c75b;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background-color: #020617;
+  color: #f2f4f8;
+  text-align: center;
+  transition: background-color 0.45s ease 0.3s;
+}
+
+.intro-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation:
+    intro-fade-in 0.8s ease-out both,
+    intro-dim 0.8s ease 4.2s forwards;
+  transition: opacity 0.5s ease;
+}
+
+.intro-star {
+  fill: #ffffff;
+  opacity: 0.5;
+  animation: intro-twinkle 4s ease-in-out infinite;
+}
+
+/* The North Star starts faint and grows into the brightest thing in the sky. */
+.intro-north-star {
+  animation: intro-brighten 1.6s var(--ease-out) 0.6s both;
+}
+
+.intro-reflection {
+  opacity: 0.55;
+  animation:
+    intro-reflect 1.6s ease 0.6s both,
+    intro-shimmer 2.4s ease-in-out 2.2s infinite;
+}
+
+.intro-waves path {
+  fill: none;
+  stroke: rgba(150, 180, 235, 0.28);
+  stroke-width: 1.4;
+}
+
+.intro-waves path:nth-child(1) {
+  animation: intro-wave-80 4s linear infinite;
+}
+
+.intro-waves path:nth-child(2) {
+  animation: intro-wave-120 6s linear infinite;
+}
+
+.intro-waves path:nth-child(3) {
+  animation: intro-wave-160 8s linear infinite;
+}
+
+/* The boat crosses toward the point under the star; it bobs the whole time. */
+.intro-boat {
+  transform: translate(488px, 312px);
+  animation: intro-sail 3.6s var(--ease) 0.8s both;
+}
+
+.intro-boat-bob {
+  animation: intro-bob 2.6s ease-in-out infinite;
+  transform-origin: 0 0;
+}
+
+.intro-sail {
+  fill: #eef2fb;
+}
+
+.intro-sail.back {
+  fill: #c9d3ea;
+}
+
+.intro-lantern {
+  animation: intro-twinkle 2s ease-in-out infinite;
+}
+
+/* The way in. */
+/* Raised into the sky, so the boat stays in view on the water below. */
+.intro-card {
+  position: relative;
+  margin-bottom: 30vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.intro-logo {
+  width: min(150px, 34vw);
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  will-change: transform, filter;
+  filter: drop-shadow(0 0 22px rgba(244, 199, 91, 0.55));
+  animation: intro-rise-in 0.9s var(--ease-out) 4.4s forwards;
+}
+
+.intro-logo .logo-star,
+.intro-logo .logo-minor {
+  fill: var(--gold);
+}
+
+.intro-logo .logo-ring {
+  stroke: var(--gold);
+  opacity: 0.5;
+}
+
+.intro-title,
+.intro-tagline,
+.intro-start {
+  position: relative;
+  opacity: 0;
+  animation: intro-rise 0.7s var(--ease-out) forwards;
+}
+
+.intro-title {
+  color: #f6f1e3;
+  font-family: var(--display);
+  font-size: clamp(30px, 6vw, 48px);
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  text-shadow: 0 0 24px rgba(244, 199, 91, 0.35);
+  animation-delay: 4.6s;
+}
+
+.intro-tagline {
+  color: #b9c4dc;
+  font-size: 18px;
+  animation-delay: 4.9s;
+}
+
+.intro-start {
+  margin-top: 8px;
+  padding: 12px 40px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd978, #e0a630);
+  box-shadow: 0 6px 22px rgba(244, 199, 91, 0.45);
+  color: #1a1405;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  animation-delay: 5.1s;
+}
+
+.intro-start:hover,
+.intro-start:focus-visible {
+  filter: brightness(1.08);
+}
+
+.intro-start:focus-visible,
+.intro-skip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.intro-skip {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.4);
+  color: #dfe6f5;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.intro-skip:hover {
+  border-color: var(--gold);
+}
+
+/* Start: the night dissolves and the star flies into the sidebar. */
+.intro.leaving {
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.intro.leaving .intro-scene {
+  opacity: 0;
+}
+
+.intro.leaving .intro-title,
+.intro.leaving .intro-tagline,
+.intro.leaving .intro-start {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: none;
+}
+
+.intro.leaving .intro-logo {
+  animation: none;
+  opacity: 1;
+  transform: translate(var(--fly-x, 0), var(--fly-y, 0)) scale(var(--fly-scale, 1));
+  transition: transform 0.75s var(--ease);
+}
+
+/* No sidebar logo to land on (a narrow screen): the star opens up and fades. */
+.intro.no-target .intro-logo {
+  opacity: 0;
+  transform: scale(1.5);
+  transition:
+    transform 0.6s var(--ease),
+    opacity 0.6s ease;
+}
+
+@keyframes intro-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-dim {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes intro-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes intro-brighten {
+  from {
+    opacity: 0.25;
+    transform: scale(0.45);
+  }
+}
+
+@keyframes intro-reflect {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes intro-sail {
+  from {
+    transform: translate(250px, 318px);
+  }
+}
+
+@keyframes intro-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(2deg);
+  }
+}
+
+@keyframes intro-wave-80 {
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+@keyframes intro-wave-120 {
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+@keyframes intro-wave-160 {
+  to {
+    transform: translateX(-160px);
+  }
+}
+
+@keyframes intro-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* For visitors who ask their system for less motion: the finished picture, at once. */
+.intro.still .intro-scene,
+.intro.still .intro-star,
+.intro.still .intro-north-star,
+.intro.still .intro-reflection,
+.intro.still .intro-waves path,
+.intro.still .intro-boat,
+.intro.still .intro-boat-bob,
+.intro.still .intro-lantern,
+.intro.still .intro-logo,
+.intro.still .intro-title,
+.intro.still .intro-tagline,
+.intro.still .intro-start {
+  animation: none;
+  opacity: 1;
+}
+
+.intro.still .intro-scene {
+  opacity: 0.55;
+}
+
+.intro.still .intro-star {
+  opacity: 0.5;
+}
+
+.intro.still .intro-reflection {
+  opacity: 0.55;
+}
+
+/* Tall, narrow screens (phones) crop the scene's sides: the boat finishes
+   nearer the middle, and the title sits a little higher to make room. */
+@media (max-aspect-ratio: 4/5) {
+  .intro-boat {
+    transform: translate(436px, 312px);
+  }
+
+  .intro-card {
+    margin-bottom: 36vh;
+  }
+}

@@ -1,0 +1,370 @@
+/* Dhruvast has one theme, Midnight: a deep night sky with gold starlight,
+   named for the North Star sailors steered by. It isn't flat: the page is a
+   sky gradient with a faint starfield, tiles lift off it, and the main actions
+   glow. (A light theme, Dawn, was removed on 2026-11-15 at the owner's request.)
+
+   --shadow lifts a tile off the page, --raised lifts the most important ones
+   further, --glow and --button make the main actions stand out, and
+   --on-accent is the text color that stays readable on the accent and on
+   --button. --page-bg is the sky behind everything. */
+
+:root {
+  --bg: #070e22;
+  --page-bg:
+    radial-gradient(ellipse 50% 35% at 80% 0%, rgba(244, 199, 91, 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 0% 100%, rgba(45, 212, 191, 0.08), transparent 70%),
+    linear-gradient(180deg, #050b1c 0%, #0a1531 60%, #102047 100%);
+  --surface: #0f1b3a;
+  --surface-solid: #0f1b3a;
+  --bg-soft: #16264d;
+  --text: #eef2fb;
+  --text-muted: #a3b2d1;
+  --accent: #f4c75b;
+  --accent-soft: #2a2412;
+  --accent-deep: #e0a630;
+  --accent-text: #ffd978;
+  --on-accent: #1a1405;
+  --border: #25385f;
+  /* A chosen option, and the ring around whatever has focus. */
+  --selected-bg: #33290f;
+  --selected-text: #ffd978;
+  --focus-ring: #ffd978;
+  --tag-border: transparent;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 10px 26px rgba(2, 6, 23, 0.55);
+  --raised: 0 2px 8px rgba(0, 0, 0, 0.6), 0 20px 46px rgba(2, 6, 23, 0.6), 0 0 26px rgba(244, 199, 91, 0.12);
+  --glow: 0 6px 20px rgba(244, 199, 91, 0.32);
+  --glow-strong: 0 8px 32px rgba(244, 199, 91, 0.5);
+  --button: linear-gradient(135deg, #ffd978, #e0a630);
+  --star: rgba(255, 255, 255, 0.45);
+  --suggest-source: #a78bfa;
+  --suggest-target: #4ade80;
+  /* Accent hues alongside the base colors, always small and inside content.
+     The -text versions stay readable as small text on this theme's background. */
+  --pop-teal: #2dd4bf;
+  --pop-teal-text: #2dd4bf;
+  --pop-violet: #a78bfa;
+  --pop-violet-text: #a78bfa;
+  --pop-amber: #fbbf24;
+  --pop-amber-text: #fbbf24;
+  --pop-pink: #f472b6;
+  --pop-pink-text: #f472b6;
+  --sky-bg: linear-gradient(120deg, #040a1a, #13254f 70%, #2a2f6b);
+  --sky-roadmap: #5eead4;
+  --sky-own: #fcd34d;
+  --sky-line: rgba(255, 255, 255, 0.35);
+
+  --sans: 'Segoe UI', system-ui, Roboto, sans-serif;
+  --display: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  color-scheme: dark;
+  font: 18px/145% var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Gives one element and its children a hue to draw with. */
+.pop-teal {
+  --pop: var(--pop-teal);
+  --pop-text: var(--pop-teal-text);
+}
+
+.pop-violet {
+  --pop: var(--pop-violet);
+  --pop-text: var(--pop-violet-text);
+}
+
+.pop-amber {
+  --pop: var(--pop-amber);
+  --pop-text: var(--pop-amber-text);
+}
+
+.pop-pink {
+  --pop: var(--pop-pink);
+  --pop-text: var(--pop-pink-text);
+}
+
+/* The same four hues under every page title. */
+.app-main h1::after {
+  content: '';
+  display: block;
+  width: 84px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pop-teal), var(--pop-violet), var(--pop-pink), var(--pop-amber));
+  transform-origin: left;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* The sky stays put while pages scroll over it. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image: var(--page-bg);
+  background-attachment: fixed;
+}
+
+/* Starfield: a tile of small, still dots repeated across the screen. Fixed,
+   so pages scroll over it like a ship's window. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 23px 31px, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 118px 87px, var(--star) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 201px 152px, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 284px 44px, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 61px 189px, var(--star) 50%, transparent 51%),
+    radial-gradient(2px 2px at 167px 21px, var(--star) 50%, transparent 51%),
+    radial-gradient(1px 1px at 252px 207px, var(--star) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 309px 128px, var(--star) 50%, transparent 51%);
+  background-size: 330px 230px;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+button {
+  font-family: var(--sans);
+}
+
+.page-loading {
+  padding: 48px;
+  color: var(--text-muted);
+}
+
+/* The motion shared across the app: pages arrive, and controls respond to the
+   pointer. All of it stays off when a student's system asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .app-main > * {
+    animation: page-arrive 0.32s ease-out backwards;
+  }
+
+  .app-main h1::after {
+    animation: title-sweep 0.6s ease-out 0.15s backwards;
+  }
+
+  .home-start-button,
+  .modal-button,
+  .study-log-button,
+  .session-timer-stop,
+  .session-timer.idle,
+  .home-week {
+    transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .home-start-button:hover,
+  .modal-button:hover:not(:disabled),
+  .study-log-button:hover,
+  .session-timer.idle:hover,
+  .home-week:hover {
+    transform: translateY(-2px);
+  }
+
+  .home-start-button:active,
+  .modal-button:active:not(:disabled),
+  .study-log-button:active,
+  .session-timer-stop:active {
+    transform: scale(0.96);
+  }
+
+  .sidebar-link:hover {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes title-sweep {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Each way of learning keeps one hue, on Home and on a step's resources. */
+.mode-read {
+  --mode: var(--pop-teal-text);
+}
+
+.mode-watch {
+  --mode: var(--pop-pink-text);
+}
+
+.mode-try {
+  --mode: var(--pop-amber-text);
+}
+
+.mode-course {
+  --mode: var(--pop-violet-text);
+}
+
+/* Depth, in one place so it can be turned up or down. Tiles lift off the page,
+   the most important things lift further, and main actions get a lit fill.
+   The :root prefix wins over each component's own flat styling. */
+:root .study-log-total,
+:root .study-log-card,
+:root .home-start,
+:root .home-week,
+:root .session-timer.idle,
+:root .goals-preview {
+  box-shadow: var(--shadow);
+}
+
+:root .folder {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+:root .companion-speech {
+  box-shadow: var(--shadow);
+}
+
+:root .home-today,
+:root .modal,
+:root .roadmap-node-step:hover {
+  box-shadow: var(--raised);
+}
+
+:root .sidebar {
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow);
+}
+
+:root .sidebar-link.active {
+  box-shadow: var(--glow);
+}
+
+:root .home-start-button,
+:root .modal-button.primary,
+:root .study-log-button.primary,
+:root .step-panel-button.primary,
+:root .goals-create,
+:root .roadmap-primary,
+:root .confirm-yes {
+  border-color: transparent;
+  background: var(--button);
+  box-shadow: var(--glow);
+}
+
+:root .home-start-button:hover,
+:root .modal-button.primary:hover:not(:disabled),
+:root .study-log-button.primary:hover,
+:root .step-panel-button.primary:hover:not(:disabled),
+:root .goals-create:hover,
+:root .roadmap-primary:hover {
+  background: var(--button);
+  box-shadow: var(--glow-strong);
+  filter: brightness(1.08);
+}
+
+:root .goals-segmented .selected,
+:root .goals-categories .selected,
+:root .start-dialog-category:has(input:checked) {
+  box-shadow: var(--glow);
+}
+
+:root .study-log-total-value,
+:root .celebration-time,
+:root .study-clock-minutes {
+  text-shadow: 0 2px 14px color-mix(in srgb, currentColor 40%, transparent);
+}
+
+:root .app-main h1::after {
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.5);
+}
+
+:root .study-sky svg,
+:root .comet-field {
+  box-shadow: var(--raised), inset 0 0 44px rgba(0, 0, 0, 0.28);
+}
+
+:root .study-sky-star.roadmap {
+  filter: drop-shadow(0 0 5px var(--sky-roadmap));
+}
+
+:root .study-sky-star.own {
+  filter: drop-shadow(0 0 5px var(--sky-own));
+}
+
+:root .topic-planet {
+  filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--pop) 50%, transparent));
+}
+
+:root .pip {
+  filter: drop-shadow(0 5px 8px color-mix(in srgb, var(--accent) 45%, transparent));
+}
+
+:root .folder-icon {
+  filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--pop) 55%, transparent));
+}
+
+:root .roadmap-node-diamond {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root .study-log-total,
+  :root .study-log-card,
+  :root .folder,
+  :root .home-week,
+  :root .goals-subject {
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  :root .study-log-total:hover,
+  :root .folder:hover,
+  :root .home-week:hover,
+  :root .goals-subject:not(.selected):hover {
+    transform: translateY(-3px);
+  }
+
+  :root .study-log-total:hover,
+  :root .folder:hover,
+  :root .home-week:hover {
+    box-shadow: var(--raised);
+  }
+}
+/* The Feed tab's halo. Stronger than the other tabs, on or off the page. */
+:root .sidebar-link.sidebar-link-special {
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--pop-violet) 60%, transparent),
+    0 0 30px color-mix(in srgb, var(--pop-pink) 35%, transparent);
+}

@@ -1,0 +1,280 @@
+/* minmax(0, …) lets the columns shrink to the screen; a plain 1fr would grow
+   to fit the widest unbreakable content and make the page scroll sideways. */
+.roadmap-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.roadmap-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.roadmap-header h1 {
+  font-family: var(--display);
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.roadmap-eyebrow {
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* The map has the full width until a step is opened beside it. */
+.roadmap-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.roadmap-workspace.has-panel {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.roadmap-canvas {
+  position: relative;
+  min-height: 0;
+}
+
+/* At the bottom, clear of "Start here", which the map frames at the top. */
+.roadmap-tip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+  color: var(--text-muted);
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+.roadmap-tip strong {
+  color: var(--accent-text);
+}
+
+.roadmap-tip button {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Transparent, so the starfield behind the page shows through the canvas. */
+.roadmap-canvas .react-flow {
+  --xy-background-color: transparent;
+}
+
+.roadmap-panel {
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.roadmap-primary,
+.roadmap-secondary {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.roadmap-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--glow);
+}
+
+.roadmap-primary:hover {
+  background: var(--accent-deep);
+}
+
+.roadmap-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.roadmap-secondary:hover {
+  border-color: var(--accent);
+}
+
+.roadmap-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 640px;
+  padding: 56px 48px;
+}
+
+.roadmap-start h1 {
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.roadmap-start-sub {
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.roadmap-start-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.roadmap-start-form input {
+  flex: 1;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.roadmap-start-form input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus-ring);
+}
+
+.roadmap-start-error {
+  color: var(--accent-text);
+  font-size: 14px;
+}
+
+.roadmap-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  /* Stacked, the page grows past the screen instead of squeezing the details
+     into whatever height is left below the map; the page scrolls to them. */
+  .roadmap-page {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .roadmap-workspace,
+  .roadmap-workspace.has-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(360px, 60vh) auto;
+  }
+
+  .roadmap-panel {
+    overflow-y: visible;
+  }
+
+  .roadmap-tip {
+    border-radius: 14px;
+  }
+
+  .roadmap-panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .roadmap-start {
+    padding: 32px 20px;
+  }
+
+  .roadmap-start-form {
+    flex-direction: column;
+  }
+}
+
+/* View / Edit: two halves of one pill, the current mode lit. */
+.roadmap-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.roadmap-mode {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.roadmap-mode button {
+  min-height: 36px;
+  padding: 6px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.roadmap-mode button:hover {
+  color: var(--text);
+}
+
+.roadmap-mode button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* On a phone, the switch and "Start a new roadmap" share one row, so the
+   header doesn't push the map down. */
+@media (max-width: 720px) {
+  .roadmap-header-actions {
+    gap: 8px;
+  }
+
+  .roadmap-mode button {
+    padding: 6px 14px;
+  }
+
+  .roadmap-header-actions .roadmap-secondary {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+}

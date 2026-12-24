@@ -1,0 +1,642 @@
+.feed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.feed-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 18px 28px 14px;
+}
+
+.feed-header h1 {
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+.feed-muted {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.feed-topic-row {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.feed-topic-arrow {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--accent-text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.feed-topic-arrow:hover {
+  background: var(--bg-soft);
+}
+
+.feed-topics {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 2px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.feed-topics::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-topics button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.feed-topics button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pop);
+}
+
+.feed-topics button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--button);
+  color: var(--on-accent);
+  box-shadow: var(--glow);
+}
+
+.feed-topics button[aria-pressed='true']::before {
+  background: #ffffff;
+}
+
+.feed-reels {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--sky-bg);
+  scroll-snap-type: y mandatory;
+}
+
+.feed-reels:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.reel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 16px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Sized so the video and its details always fit on one screen. */
+.reel-card {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%, max(300px, calc((100vh - 390px) * 1.78)));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-solid);
+  box-shadow: var(--raised);
+}
+
+/* The player and thumbnail are pinned inside, because YouTube's 4:3
+   thumbnails would otherwise stretch this 16:9 box. */
+.reel-video {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+}
+
+.reel-video iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* A short stands tall, with its details beside it. */
+.reel-card-short {
+  flex-direction: row;
+  width: auto;
+  max-width: 100%;
+  height: min(100%, 640px);
+}
+
+.reel-card-short .reel-video {
+  height: 100%;
+  aspect-ratio: 9 / 16;
+}
+
+.reel-card-short .reel-info {
+  justify-content: center;
+  width: clamp(150px, 24vw, 300px);
+}
+
+/* A quick fact is big type on its own card. */
+.reel-card-fact {
+  width: min(600px, 100%);
+  border-top: 6px solid var(--pop);
+}
+
+.reel-card-fact .reel-info {
+  gap: 10px;
+  padding: 30px 32px 24px;
+}
+
+.reel-card-fact h2 {
+  color: var(--pop-text);
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.reel-fact-body {
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* Activities: the same tile as a quick fact, with something to tap or type. */
+.reel-card-activity {
+  width: min(600px, 100%);
+  border-top: 6px dashed var(--pop);
+}
+
+.reel-card-activity .reel-info {
+  gap: 12px;
+  padding: 26px 30px 22px;
+}
+
+.reel-card-activity h2 {
+  color: var(--pop-text);
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.reel-card-activity .reel-fact-body {
+  font-size: 17px;
+}
+
+.activity-match {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px 12px;
+}
+
+.activity-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-choice {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.activity-choice:hover:not(:disabled) {
+  border-color: var(--pop);
+}
+
+.activity-choice[aria-pressed='true'] {
+  border-color: var(--pop);
+  box-shadow: inset 0 0 0 1px var(--pop);
+  background: color-mix(in srgb, var(--pop) 14%, transparent);
+}
+
+.activity-choice:disabled {
+  border-color: var(--pop);
+  color: var(--pop-text);
+  cursor: default;
+  opacity: 0.85;
+}
+
+.activity-type-row {
+  display: flex;
+  gap: 8px;
+}
+
+.activity-type-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.activity-type-row input:focus {
+  border-color: var(--pop);
+  outline: 2px solid var(--focus-ring);
+}
+
+.activity-check {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--pop-text);
+  color: #0a0a0c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activity-check:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.activity-message {
+  grid-column: 1 / -1;
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.activity-message.done {
+  color: var(--pop-text);
+}
+
+.activity-reveal {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Credits sit quietly at the bottom of the card, but every source is there. */
+.reel-credits {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.reel-credits a {
+  color: inherit;
+}
+
+.reel-roadmap {
+  padding: 0 8px;
+  border: 1px solid var(--pop);
+  border-radius: 999px;
+  color: var(--pop-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reel-source {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Dark text on the bright label color, so the small label stays readable. */
+.reel-kind {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--pop-text);
+  color: #0a0a0c;
+  font-size: 11px;
+}
+
+.reel-play {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.reel-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--button);
+  box-shadow: var(--glow-strong);
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease;
+}
+
+.reel-play-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: 21px solid #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.reel-play:hover .reel-play-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.reel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px 16px;
+}
+
+.reel-why {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--pop-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.reel-watched {
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.reel-info h2 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.reel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.reel-action {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.reel-action:hover {
+  border-color: var(--pop);
+}
+
+.reel-action[aria-pressed='true'] {
+  border-color: var(--pop-pink);
+  color: var(--pop-pink-text);
+}
+
+.reel-next {
+  margin-left: auto;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.feed-end {
+  align-items: center;
+  gap: 10px;
+  padding: 28px;
+  text-align: center;
+}
+
+.feed-end h2 {
+  font-family: var(--display);
+  font-size: 20px;
+}
+
+.feed-more {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 48px;
+}
+
+.feed-more-button {
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feed-reset {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.feed-primary {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--glow);
+  cursor: pointer;
+}
+
+.feed-notice {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  box-shadow: var(--raised);
+  font-size: 14px;
+  transform: translateX(-50%);
+}
+
+.feed-notice button {
+  flex: none;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .feed-notice {
+    animation: feed-notice-in 0.25s ease-out backwards;
+  }
+}
+
+@keyframes feed-notice-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+@media (max-width: 720px) {
+  .feed-header {
+    padding: 12px 16px 10px;
+  }
+
+  .reel {
+    padding: 6px;
+  }
+
+  .reel-card {
+    width: min(640px, 100%);
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  .reel-card-short {
+    width: auto;
+  }
+
+  .reel-card-fact h2 {
+    font-size: 20px;
+  }
+
+  .reel-card-fact .reel-info,
+  .reel-card-activity .reel-info {
+    padding: 18px;
+  }
+
+  .reel-card-activity h2 {
+    font-size: 20px;
+  }
+
+  .activity-match {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .reel-fact-body {
+    font-size: 17px;
+  }
+
+  .feed-topic-arrow {
+    display: none;
+  }
+
+  .reel-info {
+    padding: 8px 12px 10px;
+  }
+
+  .reel-info h2 {
+    font-size: 15px;
+  }
+
+  .reel-actions {
+    margin-top: 4px;
+  }
+
+  .reel-action {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+}
+
+/* On every Economics card: these explain how money systems work, and never
+   say what to do with money. */
+.reel-caution {
+  align-self: flex-start;
+  margin: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}

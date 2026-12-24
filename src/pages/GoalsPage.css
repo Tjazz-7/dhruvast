@@ -1,0 +1,349 @@
+.goals {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 880px;
+  padding: 48px;
+}
+
+.goals-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goals-eyebrow {
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.goals-header h1 {
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1.15;
+}
+
+.goals-sub {
+  max-width: 620px;
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.goals-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goals-label {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.goals textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  resize: vertical;
+}
+
+.goals textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus-ring);
+}
+
+.goals-subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.goals-subject {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.goals-subject:hover {
+  border-color: var(--accent);
+}
+
+.goals-subject.selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent), var(--shadow);
+}
+
+.goals-subject-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.goals-subject-description {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.goals-badge {
+  border: 1px solid var(--tag-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.goals-hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* A goal outside the library: say so, and offer a roadmap of the student's own. */
+.goals-own {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.goals-own p {
+  color: var(--text-muted);
+}
+
+.goals-standard-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--pop-amber);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.goals-link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.goals-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.goals-segmented {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.goals-segmented button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.goals-segmented button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.goals-segmented button.selected {
+  border-color: var(--accent);
+  background: var(--selected-bg);
+  color: var(--selected-text);
+}
+
+.goals-segmented button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.goals-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goals-categories button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.goals-categories button:hover {
+  border-color: var(--accent);
+}
+
+.goals-categories button.selected {
+  border-color: var(--accent);
+  background: var(--selected-bg);
+  color: var(--selected-text);
+}
+
+.goals-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.goals-preview h2 {
+  font-family: var(--display);
+  font-size: 24px;
+}
+
+.goals-preview-level h3 {
+  margin-bottom: 8px;
+  color: var(--accent-text);
+  font-size: 15px;
+}
+
+.goals-preview-level ol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.goals-preview-level li {
+  font-size: 16px;
+}
+
+.goals-preview-level li span {
+  margin-left: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.goals-focus-note {
+  font-size: 15px;
+}
+
+.goals-preview-level li .goals-tag {
+  border: 1px solid var(--tag-border);
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.goals-preview-level li .goals-tag.muted {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
+.goals-preview-check {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.goals-create {
+  align-self: flex-start;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: var(--glow);
+  cursor: pointer;
+}
+
+.goals-create:hover {
+  background: var(--accent-deep);
+}
+
+@media (max-width: 720px) {
+  .goals {
+    padding: 28px 20px;
+  }
+
+  .goals-levels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A strip in a different hue for each subject, inside its trim. */
+.goals-subject:not(.selected) {
+  box-shadow: inset 5px 0 0 var(--pop-teal), var(--shadow);
+}
+
+.goals-subject:nth-child(2):not(.selected) {
+  box-shadow: inset 5px 0 0 var(--pop-violet), var(--shadow);
+}
+
+.goals-subject:nth-child(3):not(.selected) {
+  box-shadow: inset 5px 0 0 var(--pop-amber), var(--shadow);
+}
+
+.goals-subject.selected {
+  box-shadow: inset 0 0 0 1px var(--accent), var(--glow-strong);
+}
+
+.goals-eyebrow {
+  color: var(--pop-pink-text);
+}
+
+.goals-preview-check {
+  color: var(--pop-amber-text);
+}

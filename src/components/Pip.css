@@ -1,0 +1,166 @@
+/* Pip's own warm feather colors, light enough to stand out against the night
+   sky. The hat keeps a sailor's white, navy, and gold. */
+.pip {
+  --owl-body: #a07a50;
+  --owl-wing: #7f5c3a;
+  --owl-cream: #f6e8cc;
+  display: block;
+  overflow: visible;
+}
+
+.pip-shadow {
+  fill: var(--text-muted);
+  opacity: 0.25;
+}
+
+.pip-body,
+.pip-ear {
+  fill: var(--owl-body);
+}
+
+.pip-belly,
+.pip-face {
+  fill: var(--owl-cream);
+}
+
+.pip-feathers {
+  fill: none;
+  stroke: #c9a978;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pip-eye {
+  fill: #1d1408;
+}
+
+.pip-glint {
+  fill: #ffffff;
+}
+
+.pip-beak {
+  fill: #e8a43a;
+}
+
+.pip-limb {
+  fill: none;
+  stroke: var(--owl-wing);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.pip-foot {
+  fill: #e8a43a;
+}
+
+.pip-cheek {
+  fill: var(--pop-pink);
+  opacity: 0.55;
+}
+
+.pip-hat-crown {
+  fill: #f4f6fb;
+}
+
+.pip-hat-band {
+  fill: #1b2c57;
+}
+
+.pip-hat-visor {
+  fill: #13213d;
+}
+
+.pip-hat-badge {
+  fill: #f4c75b;
+}
+
+.pip-book {
+  fill: var(--surface-solid);
+  stroke: var(--accent-deep);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.pip-book-spine {
+  stroke: var(--accent-deep);
+  stroke-width: 2.5;
+}
+
+.pip-body-group,
+.pip-eyes,
+.pip-arm-right,
+.pip-arm-left {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pip-arm-right {
+  transform-origin: left bottom;
+}
+
+.pip-arm-left {
+  transform-origin: right bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pip-body-group {
+    animation: pip-float 3.2s ease-in-out infinite;
+  }
+
+  .pip-eyes {
+    animation: pip-blink 4.6s linear infinite;
+  }
+
+  .pip-happy .pip-arm-right {
+    animation: pip-wave 2.6s ease-in-out infinite;
+  }
+
+  .pip-cheer .pip-body-group {
+    animation: pip-jump 0.7s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+  }
+
+  .pip-cheer .pip-arm-right {
+    animation: pip-wave 0.7s ease-in-out infinite;
+  }
+
+  .pip-cheer .pip-arm-left {
+    animation: pip-wave-left 0.7s ease-in-out infinite;
+  }
+}
+
+@keyframes pip-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pip-jump {
+  to {
+    transform: translateY(-11px);
+  }
+}
+
+@keyframes pip-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pip-wave {
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes pip-wave-left {
+  50% {
+    transform: rotate(-16deg);
+  }
+}

@@ -1,0 +1,231 @@
+/* A game-style interface over the app, in one place so it can be tuned or
+   removed. The owner asked for the feel of a game's interface, not game mechanics:
+   nothing distracting, but nothing bleak. So it's visual only, nothing here
+   animates on its own, and the Roadmap page and the study sky are left as
+   they were.
+
+   The pieces: framed panels with corner brackets instead of plain boxes, stat
+   readouts instead of more boxes, glowing page titles, chunky buttons that
+   press down, a menu-style sidebar, and selectable plates on Goals.
+
+   The :root prefix wins over each component's own styles, the same way the
+   depth block in index.css does. */
+
+:root {
+  --frame: color-mix(in srgb, var(--accent) 75%, transparent);
+  --frame-soft: color-mix(in srgb, var(--accent) 22%, transparent);
+  --panel: linear-gradient(160deg, rgba(27, 44, 90, 0.94) 0%, rgba(11, 21, 46, 0.94) 100%);
+  --button-edge: #8a5a0e;
+  --title: linear-gradient(180deg, #fff6dc 0%, #f4c75b 100%);
+  --menu-active: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent), transparent 85%);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Framed panels: a faint edge, two bright corner brackets, and an asymmetric
+   cut to the corners, like windows in a game's interface. The brackets are
+   background layers, so they never collide with an element's own decorations. */
+:root :is(.home-today, .home-start, .study-log-card, .goals-preview, .modal, .reel-card-fact, .reel-card-activity) {
+  border: 1px solid var(--frame-soft);
+  border-radius: 6px 20px 6px 20px;
+  background:
+    linear-gradient(var(--frame), var(--frame)) top left / 26px 2px no-repeat,
+    linear-gradient(var(--frame), var(--frame)) top left / 2px 26px no-repeat,
+    linear-gradient(var(--frame), var(--frame)) bottom right / 26px 2px no-repeat,
+    linear-gradient(var(--frame), var(--frame)) bottom right / 2px 26px no-repeat,
+    var(--panel);
+  box-shadow: var(--raised), var(--bevel);
+}
+
+/* The Feed's quick facts and activities keep their colored top edge. */
+:root :is(.reel-card-fact, .reel-card-activity) {
+  border-top-width: 6px;
+  border-top-color: var(--pop);
+}
+
+/* Panel headings read like a game's section titles, marked with a small star. */
+:root :is(.study-log-card h2, .goals-preview h2, .start-dialog h2, .home-start h2) {
+  color: var(--accent-text);
+  font-family: var(--display);
+  letter-spacing: 1px;
+}
+
+:root :is(.study-log-card h2, .goals-preview h2)::before {
+  content: '✦ ' / '';
+  color: var(--accent);
+}
+
+/* Page titles glow, in the theme's light. The Roadmap's title is left alone. */
+:root :is(.home, .goals, .study-log, .feed) h1 {
+  background: var(--title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px color-mix(in srgb, var(--accent) 30%, transparent));
+}
+
+/* Hour totals as readouts with a light bar along the left, not more boxes. */
+:root .study-log-total {
+  border: none;
+  border-left: 3px solid var(--pop, var(--accent));
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pop, var(--accent)) 16%, transparent), transparent 90%);
+  box-shadow: none;
+}
+
+:root .study-log-total-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+:root .study-log-total-value {
+  font-family: var(--display);
+}
+
+/* Home's week summary becomes the same kind of readout. */
+:root .home-week {
+  border: none;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 90%);
+  box-shadow: none;
+}
+
+:root .home-week strong {
+  font-family: var(--display);
+}
+
+/* Main buttons: chunky, with an edge underneath, and they press down when
+   clicked, like a game's buttons. */
+:root :is(.home-start-button, .modal-button.primary, .study-log-button.primary, .goals-create, .feed-primary) {
+  border-radius: 12px;
+  box-shadow: 0 4px 0 var(--button-edge), var(--glow);
+  font-family: var(--display);
+  letter-spacing: 0.5px;
+}
+
+:root :is(.home-start-button, .modal-button.primary, .study-log-button.primary, .goals-create, .feed-primary):hover {
+  box-shadow: 0 4px 0 var(--button-edge), var(--glow-strong);
+}
+
+:root :is(.home-start-button, .modal-button.primary, .study-log-button.primary, .goals-create, .feed-primary):active {
+  box-shadow: 0 1px 0 var(--button-edge), var(--glow);
+  transform: translateY(3px);
+}
+
+/* Other buttons get a bevel and a short edge, so they look pressable too. */
+:root :is(.modal-button:not(.primary), .study-log-button:not(.primary), .feed-more-button) {
+  border-radius: 12px;
+  border-color: var(--frame-soft);
+  background: var(--panel);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--button-edge) 45%, transparent), var(--bevel);
+}
+
+:root :is(.modal-button:not(.primary), .study-log-button:not(.primary), .feed-more-button):active {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--button-edge) 45%, transparent), var(--bevel);
+  transform: translateY(2px);
+}
+
+/* The sidebar as a game menu: a lit edge, and the current page highlighted
+   like a selected menu item. */
+:root .sidebar {
+  border-right: 1px solid var(--frame-soft);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 40%),
+    var(--surface);
+  box-shadow: 1px 0 0 color-mix(in srgb, var(--accent) 35%, transparent), var(--shadow);
+}
+
+:root .sidebar-brand {
+  color: var(--accent-text);
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+:root .sidebar-link.active:not(.sidebar-link-special) {
+  border-left-color: var(--accent);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--menu-active);
+  color: var(--accent-text);
+  box-shadow: none;
+}
+
+:root .session-timer {
+  border-color: var(--frame-soft);
+  border-radius: 6px 14px 6px 14px;
+  background: var(--panel);
+  box-shadow: var(--bevel);
+}
+
+/* Goals: subjects are plates to choose from; the chosen one lights up and
+   carries a star. */
+:root .goals-subject {
+  position: relative;
+  border-radius: 6px 16px 6px 16px;
+  background: var(--panel);
+  box-shadow: var(--shadow), var(--bevel);
+}
+
+:root .goals-subject.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), var(--glow), var(--bevel);
+}
+
+:root .goals-subject.selected::after {
+  content: '✦' / '';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: var(--accent);
+  font-size: 14px;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+:root :is(.goals-label, .goals-eyebrow, .home-eyebrow) {
+  color: var(--accent-text);
+  letter-spacing: 1.5px;
+}
+
+/* The Feed: cards get the same cut corners, and the chosen topic presses in. */
+:root .reel-card {
+  border-radius: 8px 22px 8px 22px;
+}
+
+:root .feed-topics button {
+  border-color: var(--frame-soft);
+  border-radius: 8px;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--button-edge) 35%, transparent);
+}
+
+:root .feed-topics button[aria-pressed='true'] {
+  box-shadow: 0 2px 0 var(--button-edge), var(--glow);
+}
+
+/* Pop-ups (start a session, session complete) open as framed windows. */
+:root .modal h2 {
+  font-family: var(--display);
+  letter-spacing: 0.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root :is(.home-start-button, .modal-button, .study-log-button, .goals-create, .feed-primary, .feed-more-button) {
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.12s ease,
+      filter 0.12s ease;
+  }
+}
+
+/* On a phone, all five sections fit across the top without scrolling, so a
+   new student can see the Feed is there. */
+@media (max-width: 720px) {
+  :root .sidebar-nav {
+    gap: 0;
+  }
+
+  :root .sidebar-link {
+    gap: 5px;
+    padding: 6px 5px;
+    font-size: 13px;
+  }
+}

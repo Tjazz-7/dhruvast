@@ -1,0 +1,489 @@
+.study-log {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 980px;
+  padding: 44px 48px;
+}
+
+.study-log-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+}
+
+.study-log-header h1 {
+  font-family: var(--display);
+  font-size: 34px;
+  letter-spacing: 0.5px;
+}
+
+.study-log-muted {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.study-log-muted.block {
+  display: block;
+  font-size: 12px;
+}
+
+.study-log-totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.study-log-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.study-log-total-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.study-log-total-value {
+  color: var(--pop-text, var(--accent-text));
+  font-family: var(--display);
+  font-size: 28px;
+}
+
+.study-log-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.study-log-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.study-log-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.folder-collapse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Each folder's share of the time, in that folder's own color. */
+.folder-share {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.folder-share span {
+  flex-basis: 0;
+  background: var(--pop);
+}
+
+.study-log-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.study-log-card h2 {
+  font-family: var(--display);
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.study-log-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.study-log-bar {
+  display: block;
+  height: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.study-log-bar span {
+  display: block;
+  height: 100%;
+  background: var(--pop);
+  transform-origin: left;
+}
+
+.study-log-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.study-log-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.study-log-field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.study-log-field > span {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.study-log-card > h2,
+.study-log-card-head > h2 {
+  color: var(--pop-text);
+}
+
+.folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folder {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-solid);
+}
+
+.folder-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folder-icon {
+  flex: none;
+  width: 22px;
+  height: 18px;
+  fill: var(--pop);
+}
+
+.folder-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.folder-total {
+  color: var(--pop-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.folder-chevron {
+  color: var(--text-muted);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.folder-chevron.open {
+  transform: rotate(90deg);
+}
+
+.folder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 12px 12px 44px;
+}
+
+.folder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.folder-action {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.folder-action:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.folder-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.folder-inline input {
+  flex: 1 1 140px;
+  width: auto;
+}
+
+.folder-inline p {
+  flex-basis: 100%;
+}
+
+.folder-move {
+  display: block;
+  margin-top: 4px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-solid);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.study-log select:not(.folder-move) {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.study-log input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.study-log input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus-ring);
+}
+
+.study-log-button {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-solid);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.study-log-button:hover {
+  border-color: var(--accent);
+}
+
+.study-log-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.study-log-error {
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.study-log-success {
+  color: var(--suggest-target);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.study-log-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.study-log-entries li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.study-log-entries li:last-child {
+  border-bottom: none;
+}
+
+.study-log-entry-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* While "Delete this entry?" is asked, it gets a line of its own under the
+   entry, instead of squeezing the entry’s name into a narrow column
+   (found in a cold-user test, 2026-11-30). */
+.study-log-entries li:has(.confirm) {
+  flex-wrap: wrap;
+}
+
+.study-log-entries li:has(.confirm) .study-log-entry-end {
+  flex-basis: 100%;
+  justify-content: flex-end;
+  white-space: normal;
+}
+
+/* Big enough to tap on a phone (found in a cold user test, 2026-11-22). */
+.study-log-remove {
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 4px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.study-log-remove:hover {
+  color: var(--accent-text);
+}
+
+.study-log-more {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .study-log-total {
+    animation: log-rise 0.4s ease-out backwards;
+  }
+
+  .study-log-total:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .study-log-total:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .study-log-bar span {
+    animation: log-grow 0.7s ease-out 0.2s backwards;
+  }
+
+  .study-log-entries li {
+    transition: transform 0.15s ease;
+  }
+
+  .study-log-entries li:hover {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes log-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes log-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .study-log-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .study-log {
+    padding: 28px 18px;
+  }
+
+  .folder-body {
+    padding-left: 12px;
+  }
+
+  .study-log-totals {
+    grid-template-columns: 1fr;
+  }
+}
