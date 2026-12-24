@@ -93,6 +93,14 @@ describe('Credits', () => {
 })
 
 describe('Notices page', () => {
+  it('says the app was built with Claude Code', async () => {
+    renderApp('/notices')
+    const section = within(await screen.findByRole('region', { name: 'Dhruvast' }))
+    expect(section.getByText(/Designed and directed by Dhruvast’s owner/)).toBeTruthy()
+    const link = section.getByRole('link', { name: 'Claude Code' })
+    expect(link.getAttribute('href')).toBe('https://claude.com/claude-code')
+  })
+
   // The owner chose the AGPL plus paid commercial licenses (2026-12-24). The
   // app, package.json, and LICENSE file must all name the same license.
   it('says what license Dhruvast’s own code is under, matching the LICENSE file', async () => {

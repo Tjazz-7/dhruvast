@@ -7,6 +7,7 @@ import './NoticesPage.css'
 const YOUTUBE_TERMS = 'https://www.youtube.com/t/terms'
 const GOOGLE_PRIVACY = 'https://policies.google.com/privacy'
 const SOURCE_CODE = 'https://github.com/Tjazz-7/dhruvast'
+const CLAUDE_CODE = 'https://claude.com/claude-code'
 const AGPL = 'https://www.gnu.org/licenses/agpl-3.0.html'
 
 // Everything in Dhruvast that came from someone else, and the terms it comes
@@ -30,6 +31,13 @@ function NoticesPage() {
       <section className="notices-section" aria-labelledby="notices-dhruvast">
         <h2 id="notices-dhruvast">Dhruvast</h2>
         <p>© 2026 Dhruvast. The app’s own code, design, writing, and art, including Pip and the star.</p>
+        <p>
+          Designed and directed by Dhruvast’s owner, and built with{' '}
+          <a href={CLAUDE_CODE} target="_blank" rel="noreferrer">
+            Claude Code
+          </a>
+          .
+        </p>
         <p>
           <a href={SOURCE_CODE} target="_blank" rel="noreferrer">
             Dhruvast’s own code
