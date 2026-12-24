@@ -101,6 +101,8 @@ describe('Notices page', () => {
     const link = section.getByRole('link', { name: 'GNU Affero General Public License, version 3' })
     expect(link.getAttribute('href')).toBe('https://www.gnu.org/licenses/agpl-3.0.html')
     expect(section.getByText(/commercial license/)).toBeTruthy()
+    const code = section.getByRole('link', { name: 'Dhruvast’s own code' })
+    expect(code.getAttribute('href')).toBe('https://github.com/Tjazz-7/dhruvast')
     expect(packageInfo.license).toBe('AGPL-3.0-only')
     expect(dhruvastLicense).toMatch(/GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3, 19 November 2007/)
   })
