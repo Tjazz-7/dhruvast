@@ -6,6 +6,7 @@ import './NoticesPage.css'
 
 const YOUTUBE_TERMS = 'https://www.youtube.com/t/terms'
 const GOOGLE_PRIVACY = 'https://policies.google.com/privacy'
+const AGPL = 'https://www.gnu.org/licenses/agpl-3.0.html'
 
 // Everything in Dhruvast that came from someone else, and the terms it comes
 // with. The libraries' licenses ask that their notices travel with the app.
@@ -28,6 +29,14 @@ function NoticesPage() {
       <section className="notices-section" aria-labelledby="notices-dhruvast">
         <h2 id="notices-dhruvast">Dhruvast</h2>
         <p>© 2026 Dhruvast. The app’s own code, design, writing, and art, including Pip and the star.</p>
+        <p>
+          Dhruvast’s own code is free to use, change, and share under the{' '}
+          <a href={AGPL} target="_blank" rel="noreferrer">
+            GNU Affero General Public License, version 3
+          </a>
+          . It comes with no warranty. Anyone who wants to use it on other terms, such as in a closed-source
+          product, can ask for a commercial license.
+        </p>
       </section>
 
       <section className="notices-section" aria-labelledby="notices-libraries">

@@ -32,3 +32,11 @@ React, TypeScript, and Vite, with [React Flow](https://reactflow.dev/) for the r
 ## How it was made
 
 I built Dhruvast by directing [Claude Code](https://claude.com/claude-code): I decided what to build, tried it, and asked for changes, and Claude wrote the code. I checked it with automated tests and by using it myself, and feedback from people who tried it shaped the design.
+
+## License
+
+© 2026 Dhruvast. The code is free to use, change, and share under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only). If you share a changed version, or let people use one online, you must offer them its source code under the same license.
+
+To use Dhruvast on other terms, such as in a closed-source product, open an issue on this repository to ask about a commercial license.
+
+Libraries, fonts, videos, and linked resources belong to their owners and keep their own terms, listed on the app's [Credits & notices](https://dhruvast.netlify.app/notices) page.

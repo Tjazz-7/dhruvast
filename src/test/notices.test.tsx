@@ -5,7 +5,9 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import dhruvastLicense from '../../LICENSE?raw'
 import lock from '../../package-lock.json'
+import packageInfo from '../../package.json'
 import { FEED_VIDEOS } from '../feed/videos'
 import { feedSources, resourceSites, videoChannels } from '../notices/credits'
 import notices from '../notices/libraries.json'
@@ -91,6 +93,18 @@ describe('Credits', () => {
 })
 
 describe('Notices page', () => {
+  // The owner chose the AGPL plus paid commercial licenses (2026-12-24). The
+  // app, package.json, and LICENSE file must all name the same license.
+  it('says what license Dhruvast’s own code is under, matching the LICENSE file', async () => {
+    renderApp('/notices')
+    const section = within(await screen.findByRole('region', { name: 'Dhruvast' }))
+    const link = section.getByRole('link', { name: 'GNU Affero General Public License, version 3' })
+    expect(link.getAttribute('href')).toBe('https://www.gnu.org/licenses/agpl-3.0.html')
+    expect(section.getByText(/commercial license/)).toBeTruthy()
+    expect(packageInfo.license).toBe('AGPL-3.0-only')
+    expect(dhruvastLicense).toMatch(/GNU AFFERO GENERAL PUBLIC LICENSE\s+Version 3, 19 November 2007/)
+  })
+
   // The owner couldn't find the link at the foot of Home, so it's in the sidebar
   // too, on every page (2026-12-03).
   it('opens from the sidebar on any page and shows the libraries, the font, and the outside content', async () => {
